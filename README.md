@@ -4,7 +4,7 @@
 
 अपने जाँचे हुए तथ्यों से वीडियो का ड्राफ्ट बनाएं और उसी स्क्रीन पर उसकी प्रैक्टिस करें।
 
-A mobile-friendly script planner and teleprompter for YouTube, Instagram and Facebook. Version 2.0 includes Hindi, Hinglish and English templates. No account or API key is needed.
+A mobile-friendly script planner and teleprompter for YouTube, Instagram and Facebook. Version 3.0 includes Hindi, Hinglish and English templates. No account or API key is needed.
 
 <p>
   <img src="./brief.png" width="285" alt="Hindi video brief with the undersea internet example">
@@ -17,7 +17,7 @@ A mobile-friendly script planner and teleprompter for YouTube, Instagram and Fac
 2. अपना विषय लिखें। हर लाइन में एक जाँचा हुआ तथ्य डालें। प्लेटफ़ॉर्म चुनें और कीवर्ड कॉमा से अलग करें।
 3. हुक का अंदाज़ चुनकर **ड्राफ्ट बनाएं** दबाएं। नीचे वॉइसओवर, टाइटल, कैप्शन, हैशटैग, थंबनेल टेक्स्ट और शॉट लिस्ट देखें।
 4. वॉइसओवर में अपने शब्दों में बदलाव करें। **टेलीप्रॉम्प्टर खोलें** दबाएं। शुरू करने के लिए ▶ और दोबारा पढ़ने के लिए ↺ दबाएं।
-5. **TXT डाउनलोड** से ड्राफ्ट बचाएं। ऊपर के फ़ॉर्म या भाषा में बदलाव करने से वॉइसओवर फिर से बनता है, इसलिए अपने बदलाव पहले डाउनलोड कर लें।
+5. **TXT डाउनलोड** से ड्राफ्ट बचाएं। हाथ से बदला वॉइसओवर सुरक्षित रखने के लिए **+ सेव करें** दबाएं। नए तथ्यों से वॉइसओवर बदलने के लिए **फिर से बनाएं** दबाएं।
 
 ## Quick start
 
@@ -30,7 +30,18 @@ Choose a language before editing. Replace the sample topic and facts, pick a pla
 | Play / Pause / ↺ | Starts, pauses or restarts the script |
 | Moon / Sun | Switches between dark and light themes |
 
-Timing is approximate. For example, 35 words at 140 words per minute takes about 15 seconds before pauses. The templates use your input directly. They do not check facts, translate your text, record video or generate thumbnail images.
+Timing is approximate. For example, 35 words at 140 words per minute takes about 15 seconds before pauses. Templates use your input directly. Verify your facts and write them in the desired language. The app does not translate or record video.
+
+## Studio tools in v3.0
+
+- **आवाज़ / Voice** — Timer से अभ्यास करें या Record दबाकर माइक की अनुमति दें। टेलीप्रॉम्प्टर में Record दबाने पर स्क्रिप्ट अपने आप चलेगी। Stop दबाएं, सुनें और पेज बंद करने से पहले ऑडियो डाउनलोड करें।
+- **थंबनेल / Cover** — अपना फोटो चुनें, टेक्स्ट और रंग बदलें, फिर PNG डाउनलोड करें। JPG, PNG और WebP फोटो इस्तेमाल कर सकते हैं।
+- **संगीत / Music** — वीडियो के मूड के अनुसार टेम्पो और सर्च शब्द चुनें। संगीत की फ़ाइल शामिल नहीं है।
+- **हिस्ट्री / History** — स्क्रिप्ट पैनल में सेव किए गए आखिरी 20 ड्राफ्ट इसी ब्राउज़र में मिलेंगे। साइट डेटा हटने पर ड्राफ्ट भी हटेंगे।
+
+Record from the live HTTPS page in a browser that supports MediaRecorder. Grant microphone access only when prompted. The practice timer runs separately from recording. Export each take before reloading. Audio format depends on your browser. Photos and audio stay on your device. Draft history uses local storage and does not sync between devices.
+
+For thumbnails, choose landscape (1280 × 720), portrait (1080 × 1920) or square (1080 × 1080). The photo is cropped to fill the frame. Music suggestions include keywords and tempos only. Check the license of any tracks you choose.
 
 ## Run offline
 
