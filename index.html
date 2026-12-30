@@ -1,0 +1,63 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Tools · Hashim Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:24px 16px;background:#f5f4ed;color:#142f30;font:16px/1.55 system-ui}header,h2,aside{display:flex;justify-content:space-between;align-items:center;gap:8px}header{border-bottom:1px solid #ccd2ca;padding-bottom:16px}b{letter-spacing:1px;font-size:14px}b:before{content:'▶';background:#c4fa76;padding:7px 9px;border-radius:9px;margin-right:8px}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-2px;margin:22px 0 0;line-height:1.2}p{margin:8px 0 22px;color:#496361}main{display:grid;grid-template-columns:4fr 5fr;gap:18px;align-items:start}form,article{background:white;padding:20px;border-radius:20px;border:1px solid #dde1db;min-width:0}article{margin-bottom:12px}label{display:block;font-weight:600;margin-bottom:16px}input,textarea,select,button{font:inherit;color:inherit;border-radius:10px;padding:11px;border:1px solid #c9d5d1;background:white}input,textarea,select{width:100%;margin-top:5px}textarea{resize:vertical;display:block}button{cursor:pointer;font-weight:650;background:#edf3ef;border:0;font-size:14px}form>button{background:#123b37;color:#ceff86;width:100%;font-size:17px}h2{font-size:17px;margin:0 0 12px}section{min-width:0}article div{white-space:pre-wrap;overflow-wrap:anywhere}article:first-child{background:#133b38;color:white}article:first-child h2{color:#cdff90}small{color:#466660}aside{margin-bottom:12px}button:hover{filter:brightness(.93)}@media(max-width:700px){main{display:block}form{margin-bottom:16px}body{padding:16px 12px}article,form{padding:16px}}
+</style>
+<header><b>HASHIM MONITOR</b><button id="lang">English</button></header>
+<h1>Creator Tools</h1><p id="intro"></p>
+<main><form id="brief">
+<aside><strong id="heading"></strong><button type="button" id="demo"></button></aside>
+<label><span></span><input id="topic" required maxlength="110" placeholder="समुद्र के नीचे इंटरनेट"></label>
+<label><span></span><textarea id="facts" rows="4" required maxlength="2400"></textarea></label>
+<label><span></span><select id="platform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube</option></select></label>
+<label><span></span><input id="tags" placeholder="Internet, Tech, Science"></label>
+<button id="make"></button></form><section aria-live="polite"><aside><small id="status"></small><button id="save"></button></aside><div id="cards"></div></section></main>
+<script>
+const $=id=>document.getElementById(id), fields=['topic','facts','platform','tags'];
+let en=false, sample=true, output='';
+const t=(hi,eng)=>en?eng:hi;
+function labels(){
+document.documentElement.lang=en?'en':'hi';
+$('lang').textContent=t('English','हिन्दी');
+$('intro').textContent=t('अपने तथ्यों से वीडियो की स्क्रिप्ट और पोस्ट बनाएं। ये टेम्पलेट ऑफलाइन चलते हैं।','Turn your facts into a script and post using offline templates.');
+$('heading').textContent=t('वीडियो की जानकारी','Video brief');
+$('demo').textContent=t('उदाहरण भरें','Load example');
+$('make').textContent=t('ड्राफ्ट बनाएं →','Build draft →');
+$('save').textContent=t('TXT डाउनलोड','Save TXT');
+document.querySelectorAll('label span').forEach((s,i)=>s.textContent=t(['विषय','जाँचे हुए तथ्य • हर लाइन में एक','प्लैटफ़ॉर्म','कीवर्ड • कॉमा से अलग करें'],['Topic','Verified facts • one per line','Platform','Keywords • comma separated'])[i]);
+$('topic').placeholder=t('समुद्र के नीचे इंटरनेट','Undersea internet');
+}
+function example(){
+sample=true;
+$('topic').value=t('समुद्र के नीचे इंटरनेट','Undersea internet');
+$('facts').value=t('समुद्र में बिछी केबलें अलग-अलग महाद्वीपों को जोड़ती हैं।\nइनमें काँच के पतले रेशों से रोशनी के ज़रिए डेटा भेजा जाता है।','Undersea cables connect continents.\nThey carry data as pulses of light through thin glass fibers.');
+$('tags').value='Internet, Fiber Optics, Tech';
+render()
+}
+function render(){
+let [a,b,p,k]=fields.map(id=>$(id).value.trim());
+$('cards').replaceChildren();$('save').hidden=!a||!b;
+if(!a||!b){$('status').textContent=t('विषय और तथ्य भरें','Enter a topic and facts');return}
+let lines=b.split(/\n+/).map(x=>x.trim()).filter(Boolean), hook=t(a+' की बात हो, तो सबसे पहले ये समझिए।','What should you know about '+a+'?'), end=t('आपका अगला सवाल क्या है? कमेंट में लिखिए।','What should we cover next? Leave a comment.');
+let script=[hook,...lines,end].join('\n\n'), n=script.split(/\s+/).length;
+let taglist=[...new Set([a,...k.split(/[,，]/),p].map(x=>x.replace(/[^\p{L}\p{N}\p{M}_]/gu,'')).filter(Boolean))].map(x=>'#'+x).join(' ');
+let data=[
+[t('वॉइसओवर','Voice-over'),script],
+[t('टाइटल के विकल्प','Title ideas'),t(a+' कैसे काम करता है?\n'+a+' | आसान भाषा में\n'+a+' पर ज़रूरी बातें',a+' explained\nHow does '+a+' work?\nA quick guide to '+a)],
+[t('कैप्शन और हैशटैग','Caption and hashtags'),a+'\n'+lines[0]+'\n\n'+end+'\n'+taglist],
+[t('थंबनेल','Thumbnail'),a+'\n'+t('आखिर कैसे?','HOW?')+'\n\n'+t('एक मुख्य तस्वीर रखें और सवाल को बड़े अक्षरों में लिखें।','Use one main image and set the question in bold type.')],
+[t('शॉट लिस्ट','Shot list'),[t('शुरुआत • कैमरे पर सवाल पूछें','Opening • ask the question on camera'),...lines.map((x,i)=>(i+1)+' • '+x+'\n'+t('दृश्य • ','Visual • ')+t(['एक उदाहरण दिखाएं','डायग्राम से समझाएं','सोर्स हाइलाइट करें'],['Show an example','Illustrate with a diagram','Highlight your source'])[i%3]),t('अंत • स्क्रीन पर कमेंट का सवाल रखें','End • show the comment prompt')].join('\n\n')]];
+$('status').textContent=(sample?t('उदाहरण · ','Example · '):'')+n+t(' शब्द',' words')+' · ≈ '+Math.ceil(n*60/140)+t(' सेकंड',' sec');
+output=p+' — '+a+'\n\n'+data.map(x=>x.join('\n')).join('\n\n');
+for(const [name,value] of data){
+let box=document.createElement('article'),h=document.createElement('h2'),btn=document.createElement('button'),d=document.createElement('div');
+h.textContent=name;d.textContent=value;btn.textContent=t('कॉपी','Copy');
+btn.onclick=async()=>{try{await navigator.clipboard.writeText(value);btn.textContent='✓'}catch{let r=document.createRange();r.selectNodeContents(d);let s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent=t('चुन लिया','Selected')}};
+h.append(btn);box.append(h,d);$('cards').append(box)}
+}
+$('brief').oninput=()=>{sample=false;render()};
+$('brief').onsubmit=e=>{e.preventDefault();render();document.querySelector('section').scrollIntoView({behavior:'smooth'})};
+$('demo').onclick=example;
+$('lang').onclick=()=>{en=!en;labels();sample?example():render()};
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}));link.download='creator-draft.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)};
+labels();example()
+</script></html>
