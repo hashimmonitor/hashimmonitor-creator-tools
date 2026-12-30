@@ -1,35 +1,51 @@
 <!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Tools · Hashim Monitor</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:24px 16px;background:#f5f4ed;color:#142f30;font:16px/1.55 system-ui}header,h2,aside{display:flex;justify-content:space-between;align-items:center;gap:8px}header{border-bottom:1px solid #ccd2ca;padding-bottom:16px}b{letter-spacing:1px;font-size:14px}b:before{content:'▶';background:#c4fa76;padding:7px 9px;border-radius:9px;margin-right:8px}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-2px;margin:22px 0 0;line-height:1.2}p{margin:8px 0 22px;color:#496361}main{display:grid;grid-template-columns:4fr 5fr;gap:18px;align-items:start}form,article{background:white;padding:20px;border-radius:20px;border:1px solid #dde1db;min-width:0}article{margin-bottom:12px}label{display:block;font-weight:600;margin-bottom:16px}input,textarea,select,button{font:inherit;color:inherit;border-radius:10px;padding:11px;border:1px solid #c9d5d1;background:white}input,textarea,select{width:100%;margin-top:5px}textarea{resize:vertical;display:block}button{cursor:pointer;font-weight:650;background:#edf3ef;border:0;font-size:14px}form>button{background:#123b37;color:#ceff86;width:100%;font-size:17px}h2{font-size:17px;margin:0 0 12px}section{min-width:0}article div{white-space:pre-wrap;overflow-wrap:anywhere}article:first-child{background:#133b38;color:white}article:first-child h2{color:#cdff90}small{color:#466660}aside{margin-bottom:12px}button:hover{filter:brightness(.93)}@media(max-width:700px){main{display:block}form{margin-bottom:16px}body{padding:16px 12px}article,form{padding:16px}}
+
+header,aside{flex-wrap:wrap}header select{width:auto;margin:0;padding:8px;font-size:14px}header b{margin-right:auto}b:before{color:#132c2b}sup{font:700 13px system-ui;letter-spacing:0;background:#c4fa76;color:#132c2b;padding:4px 9px;border-radius:12px}
+.dark{background:#0b191b;color:#f0fff6;color-scheme:dark}.dark :is(form,article,input,select,textarea,button){background:#192d30;border-color:#45605e}.dark :is(p,small){color:#b6d1cd}.dark button{background:#314848}.dark article:first-child{background:#16443d}
+#read,.dark #make,#play{background:#c4fa76;color:#15312b}#read{width:100%;margin-top:15px}#voice{line-height:1.7;background:#ffffff0b;color:white;border-color:#59807a;font-weight:500}
+dialog{padding:14px;background:#071415;color:white;width:100%;height:100dvh;max-width:100%;max-height:100%;border:none}
+dialog[open]{display:flex;flex-direction:column}dialog button{color:#e9fff5;background:#243a3c}#screen{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:32px;max-width:840px;width:100%;margin:auto;scrollbar-width:none}
+#screen:before,#screen:after{content:'';display:block;height:34%}#screen:after{height:66%}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding-top:10px}nav label{margin:0;font-size:14px}input[type=range]{padding:0;accent-color:#bcfc78;width:125px;vertical-align:middle}#play{min-width:100px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:430px){header b{font-size:11px;letter-spacing:.5px}header{gap:5px}header button{padding:8px}}
 </style>
-<header><b>HASHIM MONITOR</b><button id="lang">English</button></header>
-<h1>Creator Tools</h1><p id="intro"></p>
+<header><b>HASHIM MONITOR</b><select aria-label="Language" id="lang"><option value="hi">हिन्दी</option><option value="en">English</option><option value="mix">Hinglish</option></select><button id="theme" aria-label="Dark / Light">☾</button></header>
+<h1>Creator Tools <sup>v2.0</sup></h1><p id="intro"></p>
 <main><form id="brief">
 <aside><strong id="heading"></strong><button type="button" id="demo"></button></aside>
 <label><span></span><input id="topic" required maxlength="110" placeholder="समुद्र के नीचे इंटरनेट"></label>
 <label><span></span><textarea id="facts" rows="4" required maxlength="2400"></textarea></label>
 <label><span></span><select id="platform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>Facebook Reels</option><option>YouTube</option></select></label>
 <label><span></span><input id="tags" placeholder="Internet, Tech, Science"></label>
-<button id="make"></button></form><section aria-live="polite"><aside><small id="status"></small><button id="save"></button></aside><div id="cards"></div></section></main>
+<label><span></span><select id="style"><option></option><option></option><option></option></select></label><button id="make"></button></form><section aria-live="polite"><aside><small id="status"></small><button id="save"></button></aside><div id="cards"></div></section></main>
+<dialog id="reader"><aside><strong>Teleprompter</strong><button id="closeReader">✕</button></aside>
+<div id="screen" tabindex="0"></div>
+<nav><button id="reset">↺</button><button id="play"></button><button id="minus">A−</button><button id="plus">A+</button></nav>
+<nav><label><span id="speedLabel"></span> <input id="speed" type="range" min="60" max="240" step="5" value="140"> <output id="rate">140</output> WPM</label></nav></dialog>
 <script>
 const $=id=>document.getElementById(id), fields=['topic','facts','platform','tags'];
 let en=false, sample=true, output='';
-const t=(hi,eng)=>en?eng:hi;
+const t=(hi,eng,mix=eng)=>$('lang').value==='mix'?mix:en?eng:hi;
+$('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('dark')?'☀':'☾'};
+
 function labels(){
-document.documentElement.lang=en?'en':'hi';
-$('lang').textContent=t('English','हिन्दी');
-$('intro').textContent=t('अपने तथ्यों से वीडियो की स्क्रिप्ट और पोस्ट बनाएं। ये टेम्पलेट ऑफलाइन चलते हैं।','Turn your facts into a script and post using offline templates.');
+document.documentElement.lang=t('hi','en','hi-Latn');
+$('speedLabel').textContent=t('गति','Speed','Raftaar');
+Array.from($('style').options).forEach((o,i)=>o.textContent=t(['सवाल','सीधे मुद्दे पर','जिज्ञासा'],['Question','Direct','Curiosity'],['Sawaal','Seedhi baat','Curiosity'])[i]);
+$('intro').textContent=t('अपने तथ्यों से वीडियो की स्क्रिप्ट और पोस्ट बनाएं। ये टेम्पलेट ऑफलाइन चलते हैं।','Turn your facts into a script and post using offline templates.','Apne facts se script aur post banayein. Templates offline chalte hain.');
 $('heading').textContent=t('वीडियो की जानकारी','Video brief');
 $('demo').textContent=t('उदाहरण भरें','Load example');
-$('make').textContent=t('ड्राफ्ट बनाएं →','Build draft →');
+$('make').textContent=t('ड्राफ्ट बनाएं →','Build draft →','Draft banayein →');
 $('save').textContent=t('TXT डाउनलोड','Save TXT');
-document.querySelectorAll('label span').forEach((s,i)=>s.textContent=t(['विषय','जाँचे हुए तथ्य • हर लाइन में एक','प्लैटफ़ॉर्म','कीवर्ड • कॉमा से अलग करें'],['Topic','Verified facts • one per line','Platform','Keywords • comma separated'])[i]);
-$('topic').placeholder=t('समुद्र के नीचे इंटरनेट','Undersea internet');
+document.querySelectorAll('form label span').forEach((s,i)=>s.textContent=t(['विषय','जाँचे हुए तथ्य • हर लाइन में एक','प्लैटफ़ॉर्म','कीवर्ड • कॉमा से अलग करें','हुक का अंदाज़'],['Topic','Verified facts • one per line','Platform','Keywords • comma separated','Hook style'],['Topic','Har line mein ek verified fact','Platform','Keywords • comma se alag karein','Hook ka style'])[i]);
+$('topic').placeholder=t('समुद्र के नीचे इंटरनेट','Undersea internet','Samundar ke neeche internet');
 }
 function example(){
 sample=true;
-$('topic').value=t('समुद्र के नीचे इंटरनेट','Undersea internet');
-$('facts').value=t('समुद्र में बिछी केबलें अलग-अलग महाद्वीपों को जोड़ती हैं।\nइनमें काँच के पतले रेशों से रोशनी के ज़रिए डेटा भेजा जाता है।','Undersea cables connect continents.\nThey carry data as pulses of light through thin glass fibers.');
+$('topic').value=t('समुद्र के नीचे इंटरनेट','Undersea internet','Samundar ke neeche internet');
+$('facts').value=t('समुद्र में बिछी केबलें अलग-अलग महाद्वीपों को जोड़ती हैं।\nइनमें काँच के पतले रेशों से रोशनी के ज़रिए डेटा भेजा जाता है।','Undersea cables connect continents.\nThey carry data as pulses of light through thin glass fibers.','Samundar ke neeche cables alag-alag continents ko jodti hain.\nInmein glass fibers se light pulses ke zariye data bheja jaata hai.');
 $('tags').value='Internet, Fiber Optics, Tech';
 render()
 }
@@ -37,27 +53,64 @@ function render(){
 let [a,b,p,k]=fields.map(id=>$(id).value.trim());
 $('cards').replaceChildren();$('save').hidden=!a||!b;
 if(!a||!b){$('status').textContent=t('विषय और तथ्य भरें','Enter a topic and facts');return}
-let lines=b.split(/\n+/).map(x=>x.trim()).filter(Boolean), hook=t(a+' की बात हो, तो सबसे पहले ये समझिए।','What should you know about '+a+'?'), end=t('आपका अगला सवाल क्या है? कमेंट में लिखिए।','What should we cover next? Leave a comment.');
+let lines=b.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+let hook=[t(a+' के बारे में सबसे ज़रूरी बात क्या है?','What should you know about '+a+'? ',a+' ke baare mein sabse zaroori baat kya hai?'),t(a+' को आसान भाषा में समझते हैं।','Let’s break down '+a+'.',a+' ko simple words mein samajhte hain.'),t(a+' की एक बात पर आपने गौर किया है?','Have you noticed this about '+a+'?',a+' ki ye baat aapne notice ki hai?')][$('style').selectedIndex];
+let end=t('आपका अगला सवाल क्या है? कमेंट में लिखिए।','What should we cover next? Leave a comment.','Agla topic kya ho? Comment mein batao.');
 let script=[hook,...lines,end].join('\n\n'), n=script.split(/\s+/).length;
 let taglist=[...new Set([a,...k.split(/[,，]/),p].map(x=>x.replace(/[^\p{L}\p{N}\p{M}_]/gu,'')).filter(Boolean))].map(x=>'#'+x).join(' ');
 let data=[
 [t('वॉइसओवर','Voice-over'),script],
-[t('टाइटल के विकल्प','Title ideas'),t(a+' कैसे काम करता है?\n'+a+' | आसान भाषा में\n'+a+' पर ज़रूरी बातें',a+' explained\nHow does '+a+' work?\nA quick guide to '+a)],
-[t('कैप्शन और हैशटैग','Caption and hashtags'),a+'\n'+lines[0]+'\n\n'+end+'\n'+taglist],
-[t('थंबनेल','Thumbnail'),a+'\n'+t('आखिर कैसे?','HOW?')+'\n\n'+t('एक मुख्य तस्वीर रखें और सवाल को बड़े अक्षरों में लिखें।','Use one main image and set the question in bold type.')],
-[t('शॉट लिस्ट','Shot list'),[t('शुरुआत • कैमरे पर सवाल पूछें','Opening • ask the question on camera'),...lines.map((x,i)=>(i+1)+' • '+x+'\n'+t('दृश्य • ','Visual • ')+t(['एक उदाहरण दिखाएं','डायग्राम से समझाएं','सोर्स हाइलाइट करें'],['Show an example','Illustrate with a diagram','Highlight your source'])[i%3]),t('अंत • स्क्रीन पर कमेंट का सवाल रखें','End • show the comment prompt')].join('\n\n')]];
-$('status').textContent=(sample?t('उदाहरण · ','Example · '):'')+n+t(' शब्द',' words')+' · ≈ '+Math.ceil(n*60/140)+t(' सेकंड',' sec');
+[t('टाइटल के विकल्प','Title ideas'),t(a+' कैसे काम करता है?\n'+a+' | आसान भाषा में\n'+a+' पर ज़रूरी बातें',a+' explained\nHow does '+a+' work?\nA quick guide to '+a,a+' | Simple explanation\n'+a+' kaise kaam karta hai?\n'+a+' ki zaroori baatein')],
+[t('कैप्शन और हैशटैग','Caption and hashtags'),(p==='Instagram Reels'?hook:a)+'\n'+lines[0]+'\n\n'+end+'\n'+taglist],
+[t('थंबनेल','Thumbnail'),a+'\n'+t('आखिर कैसे?','HOW?','KAISE?')+'\n\n'+t('एक मुख्य तस्वीर रखें और सवाल को बड़े अक्षरों में लिखें।','Use one main image and set the question in bold type.')],
+[t('शॉट लिस्ट','Shot list'),[t('शुरुआत • कैमरे पर हुक बोलें','Opening • deliver the hook'),...lines.map((x,i)=>(i+1)+' • '+x+'\n'+t('दृश्य • ','Visual • ')+t(['एक उदाहरण दिखाएं','डायग्राम से समझाएं','सोर्स हाइलाइट करें'],['Show an example','Illustrate with a diagram','Highlight your source'])[i%3]),t('अंत • स्क्रीन पर कमेंट का सवाल रखें','End • show the comment prompt')].join('\n\n')]];
+
+function update(){
+n=script.trim().split(/\s+/).filter(Boolean).length;
+$('status').textContent=(sample?t('उदाहरण · ','Example · '):'')+n+t(' शब्द',' words')+' · ≈ '+Math.ceil(n*60/$('speed').value)+t(' सेकंड',' sec');
+data[0][1]=script;
 output=p+' — '+a+'\n\n'+data.map(x=>x.join('\n')).join('\n\n');
-for(const [name,value] of data){
-let box=document.createElement('article'),h=document.createElement('h2'),btn=document.createElement('button'),d=document.createElement('div');
-h.textContent=name;d.textContent=value;btn.textContent=t('कॉपी','Copy');
-btn.onclick=async()=>{try{await navigator.clipboard.writeText(value);btn.textContent='✓'}catch{let r=document.createRange();r.selectNodeContents(d);let s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent=t('चुन लिया','Selected')}};
-h.append(btn);box.append(h,d);$('cards').append(box)}
 }
-$('brief').oninput=()=>{sample=false;render()};
+update();
+for(const [name,value] of data){
+let box=document.createElement('article'),h=document.createElement('h2'),btn=document.createElement('button'),first=!$('cards').children.length,d=document.createElement(first?'textarea':'div');
+h.textContent=name;d.textContent=value;btn.textContent=t('कॉपी','Copy');
+btn.onclick=async()=>{try{await navigator.clipboard.writeText(first?script:value);btn.textContent='✓'}catch{if(first)d.select();else{let r=document.createRange();r.selectNodeContents(d);let s=getSelection();s.removeAllRanges();s.addRange(r)}btn.textContent=t('चुन लिया','Selected')}};
+h.append(btn);box.append(h,d);$('cards').append(box);
+if(first){
+d.id='voice';d.rows=7;d.setAttribute('aria-label',name);
+let read=document.createElement('button');read.id='read';read.textContent='▶  '+t('टेलीप्रॉम्प्टर खोलें','Open teleprompter','Teleprompter kholen');
+box.append(read);d.oninput=()=>{script=d.value;read.disabled=!script.trim();update()};
+$('speed').oninput=()=>{$('rate').textContent=$('speed').value;update()};
+read.onclick=()=>{view.textContent=script;$('reader').showModal();view.scrollTop=0;pause()};
+}
+}
+}
+const view=$('screen');
+let frame=0,font=32;
+function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent=t('▶ शुरू','▶ Play','▶ Shuru')}
+$('play').onclick=()=>{
+if(frame)return pause();
+let last=performance.now(),pos=view.scrollTop;
+if(pos>=view.scrollHeight-view.clientHeight-1)pos=0;
+function tick(now){
+let distance=view.scrollHeight-view.clientHeight;
+pos+=Math.min(now-last,100)*distance*Number($('speed').value)/(60000*view.textContent.trim().split(/\s+/).length);
+view.scrollTop=pos;last=now;
+if(pos>=distance)return pause();
+frame=requestAnimationFrame(tick)
+}
+$('play').textContent=t('Ⅱ रोकें','Ⅱ Pause','Ⅱ Roko');frame=requestAnimationFrame(tick)
+};
+view.onpointerdown=view.onwheel=pause;
+$('reset').onclick=()=>{pause();view.scrollTop=0};
+$('closeReader').onclick=()=>$('reader').close();
+$('reader').onclose=pause;
+for(let [id,step] of [['plus',4],['minus',-4]])$(id).onclick=()=>{pause();font=Math.max(20,Math.min(72,font+step));view.style.fontSize=font+'px'};
+$('brief').oninput=e=>{if(['facts','topic'].includes(e.target.id))sample=false;render()};
 $('brief').onsubmit=e=>{e.preventDefault();render();document.querySelector('section').scrollIntoView({behavior:'smooth'})};
 $('demo').onclick=example;
-$('lang').onclick=()=>{en=!en;labels();sample?example():render()};
+$('lang').onchange=()=>{en=$('lang').value==='en';labels();sample?example():render()};
 $('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}));link.download='creator-draft.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)};
 labels();example()
 </script></html>
